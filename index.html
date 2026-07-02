@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="عد تنازلي لمباراة البرتغال ضد كرواتيا - شجع فريقك واستمتع بالأجواء">
+    <title>البرتغال × كرواتيا | عد تنازلي</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style (3).css">
+</head>
+
+<body>
+
+    <!-- الكرة -->
+    <div class="football" aria-hidden="true">⚽</div>
+
+    <!-- زر الوضع الليلي -->
+    <button id="darkToggle" aria-label="تبديل الوضع الليلي">🌙 Dark Mode</button>
+
+    <!-- الصوت -->
+    <audio id="crowdSound" src="crowd.mp3" loop preload="none"></audio>
+    <audio id="goalSound" src="goal.mp3" preload="none"></audio>
+    <audio id="missSound" src="miss.mp3" preload="none"></audio>
+
+    <!-- المحتوى -->
+    <div class="container">
+
+        <div class="clock" id="clock"></div>
+
+        <h1>
+            <img src="https://flagcdn.com/w40/pt.png" alt="علم البرتغال" class="flag-title"> Lukita
+            <span>X</span>
+          CR7 <img src="https://flagcdn.com/w40/hr.png" alt="علم كرواتيا" class="flag-title">
+        </h1>
+
+        <p class="date" id="matchDate">
+            الجمعة 3 يوليو 2026 - 2:00 صباحًا
+        </p>
+
+        <div class="glass">
+
+            <div class="scoreboard" id="scoreboard">
+                <img src="https://flagcdn.com/w40/pt.png" alt="البرتغال" class="flag"> 0 - 0
+                <img src="https://flagcdn.com/w40/hr.png" alt="كرواتيا" class="flag">
+            </div>
+
+            <h2>⏳ العد التنازلي</h2>
+
+            <div class="countdown-wrap">
+
+                <img src="ronaldo.jpg" class="ronaldo" alt="Cristiano Ronaldo" onerror="this.style.display='none'">
+
+                <div class="countdown">
+                    <div class="box"><span id="days">00</span><small>يوم</small></div>
+                    <div class="box"><span id="hours">00</span><small>ساعة</small></div>
+                    <div class="box"><span id="minutes">00</span><small>دقيقة</small></div>
+                    <div class="box"><span id="seconds">00</span><small>ثانية</small></div>
+                </div>
+
+                <img src="modric.jpg" class="modric" alt="Luka Modric" onerror="this.style.display='none'">
+
+            </div>
+
+            <img src="both.jpg" id="bothImage" class="both-image" alt="رونالدو ومودريتش" onerror="this.style.display='none'">
+
+            <h3 class="question">⚽ هتشجع مين يا شافعي؟</h3>
+
+            <select id="support">
+                <option value="">اختر منتخبنا الوطنى</option>
+                <option value="ronaldo"> Portugal عمك رونالدو </option>
+                <option value="modric">Croatia عمك مودريتش</option>
+                <option value="both">❤️عمك كريستيانو و عمك مودريتش❤️</option>
+            </select>
+
+            <p id="result"></p>
+
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <p id="percent">النسبة هنا</p>
+
+            <div id="message"></div>
+
+            <p class="prediction" id="prediction"></p>
+
+            <div class="stats">
+                <p><img src="https://flagcdn.com/w40/pt.png" alt="البرتغال" class="flag"> تسديدات: <span id="shotsP">0</span></p>
+                <p><img src="https://flagcdn.com/w40/hr.png" alt="كرواتيا" class="flag"> تسديدات: <span id="shotsC">0</span></p>
+            </div>
+
+            <div class="commentator" id="commentator">🎙️ التعليق سيبدأ قريبًا...</div>
+            <div>بالتوفيق لمنتخبنا البرتغالى و منتخبنا الكرواتى يارب كريستيانو و مودريتش يكسبوا</div>
+
+        </div>
+
+    </div>
+
+    <!-- الكونفيتي -->
+    <canvas id="confetti"></canvas>
+
+    <!-- شاشة الهدف -->
+    <div id="goalScreen">GOOOOAL ⚽🔥</div>
+
+    <!-- Replay -->
+    <div id="replay">REPLAY 🎥</div>
+
+    <!-- نهاية المباراة -->
+    <div id="trophyScreen">
+        <div>
+            <p id="trophyText">🏆 MATCH FINISHED 🏆</p>
+            <button id="closeTrophy">إغلاق ✖</button>
+        </div>
+    </div>
+
+    <script src="script (1).js"></script>
+</body>
+
+</html>

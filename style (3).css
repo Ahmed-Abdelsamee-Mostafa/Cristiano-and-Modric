@@ -1,0 +1,432 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Cairo", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #0a0a12;
+    position: relative;
+    transition: background .35s ease;
+}
+
+/* الخلفية - الوضع الافتراضي (إضاءة الملعب) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .45)),
+        radial-gradient(circle at 15% 15%, #7a1010, transparent 50%),
+        radial-gradient(circle at 85% 20%, #062f6e, transparent 50%),
+        radial-gradient(circle at 50% 100%, #0c3d1e, transparent 60%),
+        #12121c;
+    background-size: cover;
+    background-position: center;
+    z-index: -3;
+    transition: background .35s ease;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, .1), transparent 60%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* الوضع الليلي - أسود عميق حقيقي */
+body.dark {
+    background: #000;
+}
+
+body.dark::before {
+    background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .88)),
+        radial-gradient(circle at 15% 15%, #2b0000, transparent 55%),
+        radial-gradient(circle at 85% 20%, #001a3a, transparent 55%),
+        #000;
+}
+
+body.dark::after {
+    background: radial-gradient(circle at top, rgba(255, 255, 255, .03), transparent 60%);
+}
+
+/* الكرة */
+.football {
+    position: fixed;
+    left: -60px;
+    bottom: 120px;
+    font-size: 45px;
+    animation: ballMove 15s linear infinite;
+    filter: drop-shadow(0 0 10px white);
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes ballMove {
+    0% {
+        left: -60px;
+    }
+
+    50% {
+        bottom: 230px;
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+/* container */
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+    text-align: center;
+    padding: 80px 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* اللاعبين - مستطيلين وجمب العد التنازلي مباشرة */
+.countdown-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.ronaldo,
+.modric {
+    width: 250px;
+    height: 310px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, .2);
+    flex-shrink: 0;
+}
+
+.ronaldo {
+    filter: drop-shadow(0 0 14px red);
+}
+
+.modric {
+    filter: drop-shadow(0 0 14px #2255ff);
+}
+
+/* صورة الاحتفال المشترك - تظهر لما يختار "الاثنين" */
+.both-image {
+    display: none;
+    width: auto;
+    max-width: 260px;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, .2);
+    margin: 15px auto 5px;
+    box-shadow: 0 0 25px rgba(255, 200, 0, .25);
+}
+
+.both-image.show {
+    display: block;
+}
+
+/* زر الوضع الليلي */
+#darkToggle {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 20;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: .25s;
+    font-size: 14px;
+}
+
+#darkToggle:hover {
+    background: rgba(255, 255, 255, .18);
+}
+
+/* clock */
+.clock {
+    font-size: 22px;
+    color: gold;
+    margin-bottom: 15px;
+}
+
+/* الأعلام */
+.flag {
+    width: 22px;
+    height: auto;
+    vertical-align: middle;
+    border-radius: 3px;
+    margin: 0 2px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, .5);
+}
+
+.flag-title {
+    width: 38px;
+    height: auto;
+    vertical-align: middle;
+    border-radius: 4px;
+    margin: 0 6px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, .5);
+}
+
+/* أعلام أكبر جمب النتيجة تحديدًا */
+.scoreboard .flag {
+    width: 80px;
+    margin: 0 8px;
+    border-radius: 4px;
+}
+
+/* title */
+h1 {
+    font-size: clamp(28px, 6vw, 50px);
+    text-shadow: 0 0 20px red;
+}
+
+h1 span {
+    color: #00e5ff;
+    padding: 0 10px;
+}
+
+.date {
+    margin-top: 10px;
+    opacity: .8;
+    font-size: 15px;
+}
+
+/* glass */
+.glass {
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 20px;
+    position: relative;
+}
+
+/* scoreboard */
+.scoreboard {
+    font-size: clamp(28px, 5vw, 40px);
+    color: gold;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* countdown */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, .08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.box span {
+    font-size: 30px;
+    color: #00e5ff;
+    font-weight: 700;
+}
+
+.box small {
+    opacity: .7;
+    margin-top: 4px;
+}
+
+.question {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* select */
+select {
+    padding: 12px;
+    width: 250px;
+    max-width: 90%;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* progress */
+.progress {
+    width: 100%;
+    height: 15px;
+    background: #2a2a2a;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00d9ff);
+    transition: 1s;
+}
+
+/* texts */
+#result {
+    margin-top: 10px;
+    font-size: 22px;
+    color: gold;
+    min-height: 28px;
+}
+
+#percent {
+    margin-top: 10px;
+    opacity: .85;
+}
+
+/* message */
+#message {
+    font-size: 26px;
+    margin-top: 20px;
+    color: gold;
+    min-height: 32px;
+}
+
+/* prediction */
+.prediction {
+    margin-top: 12px;
+    color: #00ffcc;
+    min-height: 20px;
+}
+
+/* stats */
+.stats {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 15px;
+    opacity: .9;
+}
+
+/* commentator */
+.commentator {
+    margin-top: 18px;
+    color: #ffea00;
+    min-height: 22px;
+    font-size: 15px;
+}
+
+/* canvas */
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* overlays */
+#goalScreen,
+#replay,
+#trophyScreen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(32px, 8vw, 60px);
+    font-weight: bold;
+    background: rgba(0, 0, 0, .85);
+    z-index: 9999;
+    color: gold;
+    text-align: center;
+    padding: 20px;
+}
+
+#trophyScreen > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#closeTrophy {
+    font-size: 16px;
+    padding: 10px 24px;
+    border: 1px solid gold;
+    border-radius: 50px;
+    background: transparent;
+    color: gold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#closeTrophy:hover {
+    background: gold;
+    color: #000;
+}
+
+/* دعم إضافي للوضع الليلي */
+body.dark .glass {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .08);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .ronaldo,
+    .modric {
+        width: 110px;
+        height: 145px;
+    }
+
+    .scoreboard .flag {
+        width: 28px;
+        margin: 0 4px;
+    }
+
+    .box {
+        width: 75px;
+        height: 80px;
+    }
+
+    .box span {
+        font-size: 22px;
+    }
+
+    #darkToggle {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .container {
+        padding-top: 60px;
+    }
+}
