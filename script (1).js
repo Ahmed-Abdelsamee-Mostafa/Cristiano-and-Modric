@@ -155,19 +155,19 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateChoice() {
 
         if (support.value === "ronaldo") {
-            result.innerHTML = `${flagTag('pt', 'البرتغال')} تشجع البرتغال!`;
+            result.innerHTML = `احااا يا شافعي هتشجع كريستيانو و هتسيب مودريتش يخسر`;
             progress.style.width = "100%";
             percent.innerHTML = `100% ${flagTag('pt', 'Portugal')} Portugal`;
         }
 
         else if (support.value === "modric") {
-            result.innerHTML = `${flagTag('hr', 'كرواتيا')} تشجع كرواتيا!`;
+            result.innerHTML = `احااا يا شافعي هتشجع مودريتش و هتسيب كريستيانو يخسر`;
             progress.style.width = "100%";
             percent.innerHTML = `100% ${flagTag('hr', 'Croatia')} Croatia`;
         }
 
         else if (support.value === "both") {
-            result.innerHTML = "❤️ GOATS ";
+            result.innerHTML = "ايوا كده يا شافعي شجع كريس و لوكا GOATS❤️ ";
             progress.style.width = "50%";
             percent.innerHTML = "50/50";
         }
